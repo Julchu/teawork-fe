@@ -1,6 +1,8 @@
 "use server";
+import { backendRequest } from "@/utils/server-actions/backend";
 import { getAccessToken } from "@/utils/server-actions/session-token";
 
+// TODO: paginate results
 export const serverFetch = async <T>({
   endpoint,
   method = "GET",
@@ -12,16 +14,12 @@ export const serverFetch = async <T>({
 }): Promise<T | null> => {
   try {
     const token = await getAccessToken();
-
     if (!token) return null;
 
-    const fetchResponse = await fetch(`${process.env.TEAWORK_BACKEND_URL}/${endpoint}`, {
+    const fetchResponse = await backendRequest(endpoint, {
       method,
       body: body ? JSON.stringify(body) : undefined,
-      headers: {
-        Authorization: `Bearer ${token}`,
-        ...(body ? { "Content-Type": "application/json" } : {}),
-      },
+      token,
     });
 
     const { success, data, error } = await fetchResponse.json();
