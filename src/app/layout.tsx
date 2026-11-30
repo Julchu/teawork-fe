@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Providers } from "@/providers/providers";
 import "./globals.css";
 import { PropsWithChildren } from "react";
-import { geistMono, montserrat } from "@/components/fonts";
+import { montserrat } from "@/components/fonts";
 import { Header } from "@/components/header/header";
 
 export const metadata: Metadata = {
@@ -20,9 +20,7 @@ export default async function Layout({ children }: PropsWithChildren) {
         {/*  strategy="beforeInteractive"*/}
         {/*/>*/}
       </head>
-      <body
-        className={`${montserrat.className} ${geistMono.variable} h-full antialiased`}
-      >
+      <body className={`${montserrat.className} h-full antialiased`}>
         <main className="relative h-dvh w-screen">
           <Providers>
             <Header />

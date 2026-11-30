@@ -27,7 +27,7 @@ const links = [
 
 const triggerClass = `absolute top-5 left-5 inline-flex h-9 cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-2xl font-bold tracking-widest text-white opacity-50 shadow ${montserrat.className}`;
 
-export const BrandMenu = () => {
+export const LinksNavigationMenu = () => {
   const userInfo = useUserStore((state) => state.userInfo);
   const pathname = usePathname();
   const visible = links.filter((link) => link.href !== pathname);
@@ -35,10 +35,16 @@ export const BrandMenu = () => {
   if (!userInfo || visible.length === 0) return <Logo />;
 
   return (
-    <NavigationMenu.Root className="text-neutral-950" delay={50} closeDelay={100}>
+    <NavigationMenu.Root
+      className="text-neutral-950"
+      delay={50}
+      closeDelay={100}
+    >
       <NavigationMenu.List className="m-0 list-none p-0">
         <NavigationMenu.Item>
-          <NavigationMenu.Trigger className={triggerClass}>TeaWork</NavigationMenu.Trigger>
+          <NavigationMenu.Trigger className={triggerClass}>
+            TeaWork
+          </NavigationMenu.Trigger>
           <NavigationMenu.Content className="h-full w-max min-w-40 p-0">
             <ul className="m-0 flex list-none flex-col gap-0.5 p-2">
               {visible.map((link) => (
@@ -49,7 +55,9 @@ export const BrandMenu = () => {
                     className="group relative block h-full w-full rounded-md p-2 text-left text-inherit no-underline hover:bg-blue-500 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-blue-500"
                     render={<NextLink href={link.href} />}
                   >
-                    <h5 className="m-0 text-sm leading-4 font-medium tracking-widest">{link.title}</h5>
+                    <h5 className="m-0 text-sm leading-4 font-medium tracking-widest">
+                      {link.title}
+                    </h5>
                     <p className="m-0 text-sm text-neutral-500 group-hover:text-white/80">
                       {link.description}
                     </p>
